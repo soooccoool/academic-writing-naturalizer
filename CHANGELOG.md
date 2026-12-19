@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.1.0
+
+- 新增英文模式：`references/english-naturalization-guide.md`（常见夸张与 AI 腔句式、动词力度、按写作功能分的表达、非母语常见问题、检查清单）、`references/english-rewrite-prompt.md`、`examples/before-after-en.md`。
+- `SKILL.md` 改为中英双语触发与说明，按输入语言选择对应指南，输出语言跟随输入。
+- README 改为中英双语，并用更口语、直接的方式重写；补充“会改什么 / 不会做什么 / 边界”。
+
 ## 1.0.0
 
 - 首次公开发布：以《中文学术写作自然化指南（通用版）》为核心参考，整理为标准 Agent Skill。

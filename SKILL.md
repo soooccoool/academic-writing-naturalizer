@@ -1,70 +1,76 @@
 ---
 name: academic-writing-naturalizer
-description: 中文学术写作自然化（“说人话”）Skill。用于把论文、开题报告、文献综述、研究报告及其他正式中文文本改得准确、自然、易读，去掉 AI 味、套话、空泛评价、翻译腔和防御性表述，同时保持事实、数据、引用、术语、限定条件和论证强度不变。触发词：说人话、去 AI 味、学术写作自然化、润色这段、改得像人写的、太书面了、翻译腔、论文语言修改、去套话、naturalize Chinese academic writing、humanize academic writing、make it sound natural。
+description: Plain-language editing for academic writing, in Chinese and English. Rewrites existing drafts to be clear, direct, and natural while keeping facts, numbers, citations, terminology, hedging, and argument strength unchanged. 中文学术写作自然化（“说人话”）：去掉 AI 味、套话、空泛评价、翻译腔和防御性表述，保留事实、数据、引用、术语和结论强度。Use when the user asks to 说人话 / 去 AI 味 / 自然化 / 润色这段 / 改得像人写的 / 太书面了 / 翻译腔 / 论文语言修改, or to humanize academic writing, make it sound natural, remove AI tone, or tighten stiff academic prose (Chinese or English).
 license: MIT
 ---
 
-# Academic Writing Naturalizer · 说人话
+# Academic Writing Naturalizer
 
-把已有的中文学术文字改得**准确、自然、易读**：保留专业性和论证深度，去掉 AI 腔、官样套话、空泛评价和机械过渡。核心不是“换几个词”，而是让每句话承担明确的写作功能，并守住原文的事实与证据强度。
+Rewrite academic text so it reads like a careful person wrote it. Keep the author's meaning, evidence, and uncertainty intact. Change how it says things, not what it says.
 
-## 什么时候用
+Supported inputs: Chinese academic prose and English academic prose. Reply in the language of the input unless the user says otherwise.
 
-- 用户给出论文、开题、综述、摘要、讨论、研究报告等中文段落，要求“说人话 / 去 AI 味 / 自然一点 / 润色 / 改得像人写的 / 太书面了”。
-- 用户想把空泛、绕口、名词化堆叠的句子改顺，但**不能改变原意**。
-- 用户需要检查自己的文字是否有套话、无依据评价或防御性表达。
+## When to use
 
-## 什么时候不用
+- The user hands over a paragraph, section, or full draft in Chinese or English and wants it to sound more natural, less stiff, or less AI-generated.
+- The user wants vague filler, boilerplate transitions, inflated claims, or translationese cleaned up without changing the argument.
+- The user wants a draft checked for overclaiming, empty evaluations, or defensive phrasing.
 
-- 需要**新增内容**（补文献、写新章节、扩写论证）——本 skill 只改表达，不补造内容。
-- 需要**翻译成英文**或调整学科格式规范（引用样式、投稿模板）——另找对应工具；本 skill 仅处理中文学术语体。
-- 用户只想做事实核查或同行评议——本 skill 可指出证据不足，但不代替评审。
+## When not to use
 
-## 硬规则（保真优先）
+- The user wants new content: new literature, new sections, extra arguments, or expanded analysis. This skill edits wording only.
+- The user wants a translation between languages, or journal-specific formatting and citation styles.
+- The user wants a formal peer review or fact-check. This skill can flag unsupported claims, but it does not verify sources.
 
-1. **不增加**原文没有的事实、数据、文献、案例、机制、因果解释或结论。
-2. **不改变**专业术语、概念定义、引用范围、数字、时间、研究对象和结论强度（相关 ≠ 因果；“可能/初步表明”不得改成断言）。
-3. **不改段落功能**和整体论证方向；已经准确自然的句子尽量保留，不为制造修改痕迹而改写。
-4. 原文没有依据、但改写需要的信息（如具体服务类型、代表学者、研究方法），**标为待作者确认**，不自行补写。
-5. 所有示例使用虚构中性主题；不引入个人经历、未公开材料或特定项目内容。
-6. 不以“降 AI 检测率”为目标；自然化没有统一词频标准，只看句子在上下文中的功能。
+## Hard rules
 
-## 工作流程
+1. Do not add facts, data, citations, examples, mechanisms, causal explanations, or conclusions that are not in the source.
+2. Do not change technical terms, definitions, citation scope, numbers, dates, subjects of study, or the strength of a claim. "Associated with" is not "causes". "May" and "suggests" stay hedged.
+3. Keep each paragraph's job and the overall direction of the argument. Leave sentences alone if they are already clear and natural.
+4. If a rewrite would need information the source does not have (specific services, named studies, methods), mark it as a question for the author. Do not invent it.
+5. Use fictional, neutral examples only. Do not pull in personal details, unpublished material, or project specifics.
+6. Do not chase "AI detector" scores. Natural writing is not a word-frequency target; judge each sentence by what it does in context.
 
-1. **确认范围与对象**：要改的是整篇、某节还是某段；是学位论文、期刊论文、开题报告还是研究报告。用户未说明时按默认正式学术语体处理，不反复追问。
-2. **通读并标问题**：先理解原文要回答的问题和段落功能，再按四类标记：
-   - 空泛/无依据：时代背景起句、无依据的“受到广泛关注”“意义重大”、空泛研究不足；
-   - 结构/句法：超长目的句、名词化堆叠、指代不清、多个条件挤在一句；
-   - 语气/立场：防御性表述、宣传性结论、过度修饰、强于证据的因果断言；
-   - 词语：生造词、行政化措辞、机械过渡、重复段尾评价。
-3. **逐句改写**：
-   - 删无实质内容的话，优先直接肯定陈述，减少否定式转折与机械排比。
-   - 写清主语—动作—对象；长复句按意思拆分；长短句交替。
-   - 用证据允许的动词：考察/调查/记录、指出/提出、区分/归纳/比较、解释、发现/显示/表明、验证/证实（仅在有设计及证据支持时）。
-   - 需要时查 `references/naturalization-guide.md` 的“按写作功能组织句子”“常见词语的自然化处理”。
-4. **对照检查**：逐条过 `references/naturalization-guide.md` 第六节检查清单，确认事实、数字、引用、限定条件与证据强度未变。
-5. **输出**（默认顺序）：
-   - **完整修订文本**：可直接替换的干净版。
-   - **需要作者确认的实质性问题**：原文缺失依据、概念含糊、逻辑跳跃、引用不明等，逐条列出，不自行补造。
-   - **重大修改对照**（仅必要时）：原句 → 改后 → 一句理由。
+## Workflow
 
-## 力度与保留
+1. **Check scope and language.** Full text, section, or paragraph? Chinese, English, or mixed? If the user doesn't say, use the input's language and a standard formal academic register. Don't keep asking.
+2. **Read first, then mark problems.** Understand what the paragraph is trying to do, then flag:
+   - Empty or unsupported: grand openings, "has attracted wide attention", vague gaps, "of great significance".
+   - Structure: overlong sentences, stacked nominalizations, unclear pronouns, too many conditions in one sentence.
+   - Tone: defensive caveats, promotional conclusions, overstatement, causal verbs without causal evidence.
+   - Words: invented terms, bureaucratic phrasing, mechanical transitions, repeated closing evaluations.
+3. **Rewrite sentence by sentence.**
+   - Cut what carries no information. Prefer direct statements over negative-then-positive constructions and mechanical parallelism.
+   - Make the subject, action, and object clear. Split long sentences where the meaning breaks. Vary sentence length.
+   - Choose verbs that match the evidence: examine / observe / record; argue / propose / note; compare / classify / synthesize; explain / interpret; find / show / indicate; demonstrate / establish only when the design and evidence support it.
+   - For Chinese patterns and phrase-level guidance, read `references/naturalization-guide.md`. For English, read `references/english-naturalization-guide.md`.
+4. **Check against the source.** Run the checklist in the relevant guide. Confirm facts, numbers, citations, hedges, and claim strength are unchanged.
+5. **Output in this order:**
+   - **Clean revised text**, ready to paste.
+   - **Questions for the author**: missing evidence, vague concepts, unclear citations, logical jumps. List them; do not fill them in.
+   - **Before/after table for major edits** (only when needed): original sentence → revision → one-line reason.
 
-- **轻度**：只删明显套话和病句，其余保留。
-- **标准（默认）**：按上述流程全面自然化，保留原文结构与术语。
-- **深度**：在标准基础上重组段内句序与衔接，仍不改变论证方向与事实。
-- 保留原文的标题层级、图表编号、公式、变量、引用标记、脚注与占位符；除非用户要求，不改 Markdown/LaTeX 结构。
+## Strength levels
 
-## 参考文件
+- **Light**: cut obvious filler and fix awkward sentences; keep everything else.
+- **Standard (default)**: full pass per the workflow; keep structure and terminology.
+- **Deep**: reorder sentences within paragraphs for flow; still no change to facts or argument direction.
 
-- `references/naturalization-guide.md`：完整指南——基本原则、13 类常见不自然表达对照、按写作功能组织的句式、词语处理表、篇章组织与改写后检查清单。
-- `references/rewrite-prompt.md`：可直接粘贴给 AI 的一键改写指令（含保真约束与输出要求）。
-- `examples/before-after.md`：4 组虚构的“原句 → 改后 → 说明”示例，展示删套话、具体化研究不足、控制结论强度、拆长句。
+Keep headings, figure/table numbers, equations, variables, citation markers, footnotes, and placeholders. Don't touch Markdown or LaTeX structure unless asked.
 
-## 快速自检
+## Reference files
 
-- 每句是否有明确的主语、动作或判断？
-- 删掉某句会损失事实、逻辑、范围或必要说明吗？没有就可删。
-- 术语是否前后一致？评价有具体贡献或不足吗？能对应到文献吗？
-- 比较对象、标准、材料是否一致？因果、数字、时间、引用范围和不确定性是否保持准确？
-- 是否出现重复结论、无依据的价值判断、机械排比或过度自我辩护？
+- `references/naturalization-guide.md`: full Chinese guide — 6 principles, 13 common unnatural patterns, sentence patterns by function, word-level handling, paragraph organization, checklist.
+- `references/rewrite-prompt.md`: ready-to-paste Chinese rewrite prompt.
+- `examples/before-after.md`: 4 fictional Chinese before/after examples with notes.
+- `references/english-naturalization-guide.md`: full English guide — principles, common AI-tone and inflated patterns, verb strength, sentence functions, non-native patterns, checklist.
+- `references/english-rewrite-prompt.md`: ready-to-paste English rewrite prompt.
+- `examples/before-after-en.md`: 4 fictional English before/after examples with notes.
+
+## Quick self-check
+
+- Does every sentence have a clear subject and a real claim, action, or question?
+- If you delete a sentence, do you lose a fact, a logical step, a scope limit, or needed context? If not, it can go.
+- Are terms consistent? Do evaluations point to something concrete or a citation?
+- Are comparisons on the same basis? Are cause, numbers, dates, citation scope, and uncertainty still accurate?
+- Any repeated conclusions, unsupported value judgments, mechanical parallelism, or unnecessary self-defense?

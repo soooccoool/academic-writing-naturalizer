@@ -1,79 +1,142 @@
-# academic-writing-naturalizer · 说人话：中文学术写作自然化 Skill
+# academic-writing-naturalizer
 
-把论文、开题报告、文献综述、研究报告里的**套话、AI 腔、空泛评价、翻译腔和防御性表述**改成准确、自然、易读的中文学术文字——同时守住原文的事实、数据、引用、术语、限定条件和论证强度。
+Academic writing gets stiff fast. This skill rewrites an existing draft — Chinese or English — so it reads like a careful person wrote it.
 
-这不是“降 AI 检测率”工具，也不是扩写工具：它只改表达，不补造内容。
+It does one job: fix how the text says things, not what it says. Facts, numbers, citations, terms, and the strength of each claim stay where they are. No new literature, no new results, no extra arguments.
 
-## 改写示例
+## What it changes
 
-> **原句**：随着社会的不断发展，数字化阅读方式也发生了深刻变化，对公共阅读空间产生了深远影响。
+- Empty openers and boilerplate: "随着社会的不断发展…", "In today's rapidly evolving world…"
+- Broad praise with nothing behind it: "具有重要意义", "plays a pivotal role", "sheds light on"
+- Vague gaps: "有待进一步深入探讨" → say what earlier work covered and what it missed (if the sources support it)
+- Overclaiming: "充分证明", "fully demonstrates" → keep the claim at the level the evidence allows
+- Long noun stacks, translationese, defensive caveats, and every-paragraph-follows-the-same-template writing
+
+## What it won't do
+
+- Add facts, citations, data, or causal explanations that aren't in your draft
+- Change technical terms, citation scope, or numbers
+- Turn "可能" into "一定", or "may be associated with" into "causes"
+- Chase AI-detector scores. Natural writing is not a word-count trick.
+
+If a sentence needs information your draft doesn't have, the skill lists it as a question for you. It doesn't make it up.
+
+## Example
+
+> **Before:** In today's rapidly evolving world, digital reading has undergone profound changes, exerting a far-reaching impact on public reading spaces.
 >
-> **改后**：电子阅读设备的使用改变了部分读者获取图书的方式。
+> **After:** E-readers have changed how some readers get books.
 >
-> **为什么**：删去没有对象的时代起句和“深远影响”，把变化落到可核对的对象和行为上。具体对象须来自原稿材料，否则保留原概括或标注待确认。
+> **Note:** "E-readers" has to come from your draft. If it only says "digital reading", the broader wording stays.
+
+> **Before:** This study fully demonstrates that reading activities can effectively enhance residents' sense of community belonging.
+>
+> **After:** In the communities surveyed, residents who joined reading activities reported a stronger sense of community belonging.
+>
+> **Note:** An association is not proof of a cause. The revision states the setting and the measure.
+
+The repo has 4 Chinese and 4 English examples with notes in `examples/`. All of them are fictional on purpose.
+
+## What's inside
+
+- `SKILL.md` — when to use it, hard rules, workflow, output order, self-check
+- `references/naturalization-guide.md` — the full Chinese guide: 6 principles, 13 patterns, sentence patterns by function, word-level table, checklist
+- `references/english-naturalization-guide.md` — the English guide: inflated and AI-tone patterns, verb strength, sentence functions, non-native patterns, checklist
+- `references/rewrite-prompt.md` / `references/english-rewrite-prompt.md` — copy-paste prompts for any AI
+- `examples/before-after.md` / `examples/before-after-en.md` — fictional before/after examples
+- `LICENSE` — MIT
+
+## How to use it
+
+This is an Agent Skill. Put the folder in your agent's skills directory (for example `.claude/skills/`), or just paste the prompt file into any chat.
+
+Things you can say:
+
+- “这段太书面了，说人话一点，别动我的数据和引用”
+- “这段结论是不是说过头了？”
+- “把研究不足这段改具体”
+- "Humanize this paragraph but keep the citations and hedges"
+- "This reads like AI wrote it. Make it plainer without changing the claims."
+
+Default output has three parts: the clean revised text, a list of questions for you, and before/after notes only for big edits.
+
+## Limits
+
+- It edits Chinese and English academic prose. Translation and journal formatting are out of scope.
+- It can spot an unsupported claim, but it can't verify your sources. Check citations yourself.
+- The examples are made up for illustration. Don't treat them as evidence.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Issues and pull requests that add patterns, examples, or fix mistakes are welcome.
+
+---
+
+# 中文说明
+
+学术写作很容易写得又长又空。这个 skill 只做一件事：把你已经写好的中文学术文字（英文的也行）改得自然、准确、好读。改的是说法，不是内容——事实、数字、引用、术语和结论强度都不动，也不替你补文献或结果。
+
+## 它会改什么
+
+- 空泛的起句和套话：“随着社会的不断发展……”“近年来受到广泛关注”
+- 没内容的评价：“具有重要意义”“提供了重要支撑”
+- 笼统的研究不足：“仍存在诸多不足，有待进一步深入探讨”——改成具体说清前文做了什么、漏了什么（前提是文献确实支持）
+- 说过头的结论：“充分证明了……有效提升”——按证据能支持的程度重写
+- 长名词堆叠、翻译腔、防御性表述、每段都一个句式
+
+## 它不会做什么
+
+- 不添加原文没有的事实、文献、数据、案例或因果解释
+- 不改专业术语、引用范围、数字、时间
+- 不把“可能”改成“一定”，不把“相关”写成“导致”
+- 不追“去 AI 检测率”。一句话自不自然，看它在这段里干什么，不看词频
+
+原文缺的依据会单独列成问题让你确认，不会自己编。
+
+## 示例
 
 > **原句**：目前，关于社区阅读空间的研究仍存在诸多不足，有待进一步深入探讨。
 >
 > **改后**：已有研究多以借阅量评价社区阅读空间的使用情况，对借阅后的实际阅读行为讨论较少。
 >
-> **为什么**：把“诸多不足”“有待深入”换成具体的研究范围与尚未解释的问题；此类判断必须有文献依据，没有就标为待作者补充。
+> **说明**：把空话换成可以核查的研究范围和没回答的问题。这句话需要文献依据；没有就标出来让你补。
 
 > **原句**：本研究充分证明了阅读活动的开展能够有效提升居民的社区归属感。
 >
 > **改后**：在本研究调查的社区中，参加阅读活动的居民报告了较高的社区归属感。
 >
-> **为什么**：原文只支持相关观察时，不能写“充分证明”“有效提升”；改写交代范围与指标，保留证据允许的强度。
+> **说明**：原文只看到相关，不能写“充分证明”。改后交代了范围（所调查的社区）和实际指标（报告的归属感）。
 
-更多示例见 [`examples/before-after.md`](examples/before-after.md)。所有示例均为虚构的语言演示，不代表真实研究证据。
+中文 4 组、英文 4 组带说明的示例都在 `examples/` 里，全是虚构的。
 
-## 包含什么
+## 里面有什么
 
-- **13 类常见不自然表达对照表**：背景起句、无依据关注度、过长目的句、空泛研究不足、名词化堆叠、生硬因果、过度修饰、机械段尾评价、模糊指代、不必要的防御、空泛价值、宣传性结论等。
-- **按写作功能组织的句式**：介绍背景 / 已有研究 / 比较研究 / 指出不足 / 研究目的与方法 / 比较结果与原因 / 限制与不确定性。
-- **常见词语处理表**：通过、其、相关、进一步、层面、路径、机制、赋能、闭环、具有重要意义、可能/一定程度上……
-- **段落与篇章组织**：段落功能、文献综述组织、句子节奏。
-- **改写后检查清单**：10 条可逐项核对。
-- **可直接复用的 AI 改写指令**：一键粘贴版，含保真约束与输出顺序。
+- `SKILL.md`：什么时候用、硬规则、工作流程、输出顺序、自检
+- `references/naturalization-guide.md`：中文完整指南——6 条原则、13 类常见不自然表达、按写作功能分的句式、词语处理表、检查清单
+- `references/english-naturalization-guide.md`：英文指南——夸张和 AI 腔句式、动词力度、各写作功能的表达、非母语常见问题、检查清单
+- `references/rewrite-prompt.md` / `references/english-rewrite-prompt.md`：可以直接粘给任何 AI 的改写指令
+- `examples/before-after.md` / `examples/before-after-en.md`：中英文虚构改写示例
+- `LICENSE`：MIT
 
-## 安装与使用
+## 怎么用
 
-这是一个 Agent Skill：把整个目录放进支持 Skills 的环境（如 Claude Code 的 `.claude/skills/`），或在对话中直接引用本目录。
+它是 Agent Skill。把整个文件夹放进 agent 的 skills 目录（比如 `.claude/skills/`），或者把 prompt 文件贴进任何聊天窗口都行。
 
-触发示例：
+可以这么说：
 
-- “帮我润色这段，去掉 AI 味”
-- “这段太书面了，说人话一点”
-- “改得像人写的，但别动我的数据和引用”
+- “这段太书面了，说人话一点，别动我的数据和引用”
 - “这段结论是不是说过头了？”
 - “把研究不足这段改具体”
+- “Humanize this paragraph but keep the citations and hedges”
 
-也可以直接把 [`references/rewrite-prompt.md`](references/rewrite-prompt.md) 里的指令和你的文本一起发给任意 AI 使用。
-
-## 默认输出
-
-1. 完整修订文本（可直接替换）；
-2. 需要作者确认的实质性问题（证据不足、概念含糊、引用不明、逻辑跳跃）；
-3. 重大修改的原句—改后对照及简短理由（仅必要时）。
-
-## 目录结构
-
-```
-SKILL.md                        技能入口：触发条件、硬规则、工作流程、快速自检
-references/
-  naturalization-guide.md       完整指南（原则、对照表、句式、词语、检查清单）
-  rewrite-prompt.md             可直接粘贴的一键改写指令
-examples/
-  before-after.md               4 组虚构改写示例与说明
-LICENSE                         MIT
-```
+默认给三样东西：改好的完整文本、需要你确认的问题、重大修改的前后对照（只在必要时给）。
 
 ## 边界
 
-- **不补造内容**：不新增事实、文献、数据、案例、机制或因果解释；需要原文没有的信息时标为待确认。
-- **不改专业内核**：术语、定义、引用范围、数字、时间、结论强度保持原样。
-- **不追求“换词率”**：一个词该不该留，取决于它在当前句子中的功能；已经自然的句子尽量保留。
-- **仅面向中文学术语体**：英文翻译、格式排版、事实核查不在范围内。
+- 只处理中文和英文学术语体。翻译、期刊格式排版不归它管。
+- 能看出哪句话缺依据，但不替你查文献。引用要自己核对。
+- 示例都是编的，只用来演示写法，不能当研究证据。
 
 ## 许可
 
-MIT License，见 [LICENSE](LICENSE)。欢迎提 issue 或 PR 补充表达对照、示例或修正规则。
+MIT，见 [LICENSE](LICENSE)。欢迎提 issue 或 PR 补充表达、示例或纠正错误。
